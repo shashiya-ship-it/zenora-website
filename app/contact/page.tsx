@@ -140,7 +140,7 @@ export default function ContactPage() {
             </div>
 
             <form
-              action="https://formsubmit.co/zenoratechnical@gmail.com"
+              action="https://formsubmit.co/240641c5fbdae3be46c95123f4282d19"
               method="POST"
               className="space-y-6"
             >
