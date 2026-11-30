@@ -1,7 +1,17 @@
 
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+
+export const metadata: Metadata = {
+  title: "About Us | Web Design & Development",
+  description:
+    "Learn about ZENORA, our creative approach, values and commitment to building modern websites and digital experiences for businesses in Sri Lanka.",
+  alternates: {
+    canonical: "/about",
+  },
+};
 
 const values = [
   {
@@ -62,7 +72,6 @@ export default function AboutPage() {
       {/* OUR STORY */}
       <section className="border-y border-white/10 bg-white/[0.02] px-6 py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
-
           <div>
             <p className="mb-5 text-xs font-bold tracking-[5px] text-blue-500">
               OUR STORY
@@ -120,7 +129,6 @@ export default function AboutPage() {
       {/* OUR VALUES */}
       <section className="px-6 py-28">
         <div className="mx-auto max-w-7xl">
-
           <div className="mb-16 text-center">
             <p className="mb-5 text-xs font-bold tracking-[5px] text-blue-500">
               WHAT DRIVES US

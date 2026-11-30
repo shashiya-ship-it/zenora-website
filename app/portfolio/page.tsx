@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -107,7 +108,6 @@ export default function PortfolioPage() {
       {/* PROJECT GALLERY */}
       <section className="px-6 pb-28">
         <div className="mx-auto max-w-7xl">
-
           <div className="mb-12 flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <div>
               <p className="mb-4 text-xs font-bold tracking-[5px] text-blue-500">
@@ -154,7 +154,6 @@ export default function PortfolioPage() {
                   className={`relative overflow-hidden bg-gradient-to-br ${project.color} p-5`}
                 >
                   <div className="rounded-xl border border-white/10 bg-[#081225] p-3 shadow-2xl transition duration-500 group-hover:scale-[1.03]">
-
                     <div className="flex items-center gap-1.5 border-b border-white/10 pb-3">
                       <span className="h-2 w-2 rounded-full bg-red-400" />
                       <span className="h-2 w-2 rounded-full bg-yellow-400" />

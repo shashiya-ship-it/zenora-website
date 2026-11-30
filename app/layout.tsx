@@ -15,9 +15,51 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ZENORA | Web Design & Development",
+  metadataBase: new URL("https://zenora-website-one.vercel.app"),
+
+  title: {
+    default: "ZENORA | Professional Web Design & Development",
+    template: "%s | ZENORA",
+  },
+
   description:
-    "ZENORA builds modern, professional and responsive websites for businesses.",
+    "ZENORA provides professional website design, web development, e-commerce solutions and custom websites for businesses in Sri Lanka.",
+
+  applicationName: "ZENORA",
+
+  keywords: [
+    "ZENORA",
+    "Web Design Sri Lanka",
+    "Website Development Sri Lanka",
+    "Web Developer Sri Lanka",
+    "Business Website Design",
+    "E-Commerce Website Development",
+    "Professional Website Design",
+  ],
+
+  authors: [{ name: "ZENORA" }],
+  creator: "ZENORA",
+  publisher: "ZENORA",
+
+  alternates: {
+    canonical: "/",
+  },
+
+  openGraph: {
+    title: "ZENORA | Professional Web Design & Development",
+    description:
+      "Building digital experiences. Professional websites and e-commerce solutions for your business.",
+    url: "https://zenora-website-one.vercel.app",
+    siteName: "ZENORA",
+    locale: "en_US",
+    type: "website",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
   verification: {
     google: "fFBnl3Cb3A57geKtAIy25BSE6v8tYidi5TmfN9ioIcI",
   },

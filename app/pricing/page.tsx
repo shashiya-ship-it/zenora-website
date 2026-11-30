@@ -1,7 +1,17 @@
 
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+
+export const metadata: Metadata = {
+  title: "Website Design Pricing & Packages in Sri Lanka",
+  description:
+    "Explore affordable website design and development packages by ZENORA. Compare Starter, Business and Premium website packages starting from LKR 15,000.",
+  alternates: {
+    canonical: "/pricing",
+  },
+};
 
 const packages = [
   {
