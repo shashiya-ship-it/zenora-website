@@ -5,11 +5,27 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Website Design Pricing & Packages in Sri Lanka",
+  title: "Website Design Pricing & Packages in Sri Lanka | ZENORA",
   description:
-    "Explore affordable website design and development packages by ZENORA. Compare Starter, Business and Premium website packages starting from LKR 15,000.",
+    "Explore ZENORA website design and development packages in Sri Lanka. Compare Starter, Business and Premium website packages starting from LKR 15,000.",
+  keywords: [
+    "Website Design Pricing Sri Lanka",
+    "Website Development Packages Sri Lanka",
+    "Affordable Website Design",
+    "Business Website Packages",
+    "Website Design Cost Sri Lanka",
+    "ZENORA Pricing",
+  ],
   alternates: {
     canonical: "/pricing",
+  },
+  openGraph: {
+    title: "Website Design Pricing & Packages | ZENORA",
+    description:
+      "Compare professional website development packages by ZENORA, starting from LKR 15,000.",
+    url: "https://zenora-website-one.vercel.app/pricing",
+    siteName: "ZENORA",
+    type: "website",
   },
 };
 
@@ -20,7 +36,7 @@ const packages = [
     subtitle: "For individuals and small projects",
     price: "15,000",
     description:
-      "A clean and professional online presence to get your business started.",
+      "A clean and professional website to establish your online presence and help your business get started.",
     features: [
       "Up to 3 Pages",
       "Responsive Design",
@@ -37,7 +53,7 @@ const packages = [
     subtitle: "For growing businesses",
     price: "30,000",
     description:
-      "A complete business website designed to build trust and attract customers.",
+      "A complete business website designed to present your services, build customer trust and attract potential customers.",
     features: [
       "Up to 6 Pages",
       "Premium Responsive Design",
@@ -56,7 +72,7 @@ const packages = [
     subtitle: "For advanced business needs",
     price: "50,000",
     description:
-      "A tailored digital experience with advanced features for your business.",
+      "A tailored website experience with additional design options and custom features for your business requirements.",
     features: [
       "Up to 10 Pages",
       "Premium Custom Design",
@@ -75,22 +91,22 @@ const packages = [
 
 const faqs = [
   {
-    question: "Can I request a custom package?",
+    question: "Can I request a custom website package?",
     answer:
-      "Yes. If your project has specific requirements, we can discuss a custom solution and pricing.",
+      "Yes. If your website has specific requirements, we can discuss a custom solution and provide pricing based on the project scope.",
   },
   {
     question: "How long does website development take?",
     answer:
-      "The timeline depends on the size and complexity of your project. We will discuss an estimated delivery time before starting.",
+      "The development timeline depends on the number of pages, features and complexity of your project. We will discuss an estimated delivery time before starting.",
   },
   {
     question: "Can I update my website later?",
     answer:
-      "Yes. Future updates and additional features can be discussed separately according to your requirements.",
+      "Yes. Future website updates, design changes and additional features can be discussed separately according to your requirements.",
   },
   {
-    question: "Are domain and hosting included?",
+    question: "Are domain and hosting included in the packages?",
     answer:
       "Domain registration and hosting costs are separate unless they are specifically included in your project agreement.",
   },
@@ -112,12 +128,13 @@ export default function PricingPage() {
           </p>
 
           <h1 className="text-5xl font-black leading-tight md:text-7xl">
-            Our <span className="text-blue-500">Pricing.</span>
+            Website <span className="text-blue-500">Pricing.</span>
           </h1>
 
           <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-gray-400 md:text-lg">
-            Choose a package that matches your goals.
-            Professional website solutions designed for your budget.
+            Explore affordable website design and development
+            packages in Sri Lanka. Choose a professional website
+            solution that matches your business goals and budget.
           </p>
 
           <p className="mt-10 text-xs font-bold tracking-[4px] text-gray-600">
@@ -127,25 +144,32 @@ export default function PricingPage() {
       </section>
 
       {/* PACKAGES */}
-      <section className="px-6 pb-28">
+      <section
+        aria-labelledby="packages-heading"
+        className="px-6 pb-28"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-16 text-center">
             <p className="mb-4 text-xs font-bold tracking-[5px] text-blue-500">
               OUR PACKAGES
             </p>
 
-            <h2 className="text-4xl font-black md:text-5xl">
+            <h2
+              id="packages-heading"
+              className="text-4xl font-black md:text-5xl"
+            >
               Find Your <span className="text-blue-500">Perfect Plan.</span>
             </h2>
 
             <p className="mt-5 text-sm leading-7 text-gray-400">
-              Every project is different. Let's find the right solution for yours.
+              Compare our website development packages and find
+              the right starting point for your project.
             </p>
           </div>
 
           <div className="grid items-stretch gap-7 lg:grid-cols-3">
             {packages.map((item) => (
-              <div
+              <article
                 key={item.number}
                 className={`relative flex flex-col rounded-3xl border p-8 transition duration-500 hover:-translate-y-2 md:p-9 ${
                   item.popular
@@ -207,23 +231,27 @@ export default function PricingPage() {
                   WHAT'S INCLUDED
                 </p>
 
-                <div className="flex flex-1 flex-col gap-4">
+                <ul className="flex flex-1 flex-col gap-4">
                   {item.features.map((feature) => (
-                    <div
+                    <li
                       key={feature}
                       className="flex items-start gap-3 text-sm text-gray-300"
                     >
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-xs text-blue-400">
+                      <span
+                        aria-hidden="true"
+                        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-xs text-blue-400"
+                      >
                         ✓
                       </span>
 
                       {feature}
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
                 <Link
                   href={`/contact?package=${encodeURIComponent(item.name)}`}
+                  aria-label={`Choose the ${item.name} package`}
                   className={`mt-9 block rounded-full px-6 py-4 text-center text-sm font-bold transition duration-300 hover:-translate-y-1 ${
                     item.popular
                       ? "bg-blue-600 text-white shadow-lg shadow-blue-600/20 hover:bg-blue-500"
@@ -232,13 +260,14 @@ export default function PricingPage() {
                 >
                   Choose This Package →
                 </Link>
-              </div>
+              </article>
             ))}
           </div>
 
           <p className="mt-10 text-center text-xs leading-6 text-gray-500">
-            Final pricing depends on your project requirements.
-            Additional features, domain and hosting may cost extra.
+            Final website pricing depends on your project requirements.
+            Additional features, domain registration and hosting may
+            cost extra.
           </p>
         </div>
       </section>
@@ -255,9 +284,9 @@ export default function PricingPage() {
           </h2>
 
           <p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-gray-400">
-            Have a unique idea or specific requirements?
-            Let's discuss your project and create a solution
-            that fits your business.
+            Have a unique website idea or specific business
+            requirements? Contact ZENORA to discuss your project
+            and request a custom website development quote.
           </p>
 
           <Link
@@ -270,26 +299,35 @@ export default function PricingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="px-6 py-28">
+      <section
+        aria-labelledby="faq-heading"
+        className="px-6 py-28"
+      >
         <div className="mx-auto max-w-4xl">
           <div className="mb-14 text-center">
             <p className="mb-5 text-xs font-bold tracking-[5px] text-blue-500">
               GOT QUESTIONS?
             </p>
 
-            <h2 className="text-4xl font-black md:text-5xl">
+            <h2
+              id="faq-heading"
+              className="text-4xl font-black md:text-5xl"
+            >
               Frequently Asked <span className="text-blue-500">Questions.</span>
             </h2>
           </div>
 
           <div className="space-y-4">
             {faqs.map((faq, index) => (
-              <div
+              <article
                 key={faq.question}
                 className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-blue-500/30 md:p-8"
               >
                 <div className="flex gap-4">
-                  <span className="text-sm font-bold text-blue-500">
+                  <span
+                    aria-hidden="true"
+                    className="text-sm font-bold text-blue-500"
+                  >
                     0{index + 1}
                   </span>
 
@@ -303,7 +341,7 @@ export default function PricingPage() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>

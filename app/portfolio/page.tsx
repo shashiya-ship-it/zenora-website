@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -13,7 +12,7 @@ const projects = [
     title: "Business Websites",
     category: "Business",
     description:
-      "Professional websites designed to build a strong online presence for modern businesses.",
+      "Professional business website concepts designed to establish a strong online presence, showcase services and connect businesses with customers.",
     label: "BUSINESS SOLUTIONS",
     color: "from-blue-600/40 to-cyan-500/10",
   },
@@ -22,7 +21,7 @@ const projects = [
     title: "Education Platforms",
     category: "Education",
     description:
-      "Smart digital learning platforms designed to make education more accessible.",
+      "Digital education platform concepts designed to support online learning, organize educational content and improve the learning experience.",
     label: "EDUCATION",
     color: "from-purple-600/40 to-blue-500/10",
   },
@@ -31,7 +30,7 @@ const projects = [
     title: "E-Commerce Stores",
     category: "E-Commerce",
     description:
-      "Modern online shopping experiences with attractive product displays.",
+      "Modern e-commerce website concepts featuring attractive product displays and user-friendly online shopping experiences.",
     label: "SHOP ONLINE",
     color: "from-cyan-600/40 to-blue-500/10",
   },
@@ -40,7 +39,7 @@ const projects = [
     title: "Corporate Websites",
     category: "Business",
     description:
-      "Clean and professional digital experiences for companies and organizations.",
+      "Clean corporate website concepts designed to present company information, services and brand identity professionally.",
     label: "CORPORATE",
     color: "from-indigo-600/40 to-blue-500/10",
   },
@@ -49,7 +48,7 @@ const projects = [
     title: "Learning Dashboards",
     category: "Education",
     description:
-      "Organized learning interfaces designed for students and educators.",
+      "Student and educator dashboard concepts designed to organize learning resources and provide a clear digital interface.",
     label: "LEARNING",
     color: "from-violet-600/40 to-cyan-500/10",
   },
@@ -58,7 +57,7 @@ const projects = [
     title: "Online Storefronts",
     category: "E-Commerce",
     description:
-      "User-friendly storefront concepts that make browsing products easier.",
+      "Online storefront concepts with simple navigation and organized product displays to make browsing easier for customers.",
     label: "ONLINE STORE",
     color: "from-blue-600/40 to-purple-500/10",
   },
@@ -82,8 +81,14 @@ export default function PortfolioPage() {
 
       {/* HERO */}
       <section className="relative overflow-hidden px-6 py-28 md:py-36">
-        <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-600/20 blur-[130px]" />
-        <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
+        <div
+          aria-hidden="true"
+          className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-600/20 blur-[130px]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]"
+        />
 
         <div className="relative mx-auto max-w-5xl text-center">
           <p className="mb-6 text-xs font-bold tracking-[5px] text-blue-500">
@@ -95,8 +100,9 @@ export default function PortfolioPage() {
           </h1>
 
           <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-gray-400 md:text-lg">
-            Explore the digital experiences and website concepts
-            that represent our creative approach to web development.
+            Explore ZENORA's website design concepts and digital
+            solution examples, including business websites,
+            education platforms and e-commerce experiences.
           </p>
 
           <p className="mt-10 text-xs font-bold tracking-[4px] text-gray-600">
@@ -106,30 +112,42 @@ export default function PortfolioPage() {
       </section>
 
       {/* PROJECT GALLERY */}
-      <section className="px-6 pb-28">
+      <section
+        aria-labelledby="portfolio-heading"
+        className="px-6 pb-28"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <div>
               <p className="mb-4 text-xs font-bold tracking-[5px] text-blue-500">
-                SELECTED PROJECTS
+                DESIGN CONCEPTS
               </p>
 
-              <h2 className="text-4xl font-black md:text-5xl">
-                Featured <span className="text-blue-500">Work.</span>
+              <h2
+                id="portfolio-heading"
+                className="text-4xl font-black md:text-5xl"
+              >
+                Website <span className="text-blue-500">Examples.</span>
               </h2>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-gray-400">
-                Discover different types of websites and digital
-                solutions we can create for your business.
+                Discover different website design categories and
+                digital solutions that can be created to match
+                your business requirements.
               </p>
             </div>
 
             {/* CATEGORY FILTER */}
-            <div className="flex flex-wrap gap-2">
+            <div
+              className="flex flex-wrap gap-2"
+              aria-label="Filter portfolio concepts by category"
+            >
               {categories.map((category) => (
                 <button
                   key={category}
+                  type="button"
                   onClick={() => setActiveCategory(category)}
+                  aria-pressed={activeCategory === category}
                   className={`rounded-full border px-5 py-2.5 text-xs font-bold transition duration-300 ${
                     activeCategory === category
                       ? "border-blue-500 bg-blue-600 text-white"
@@ -143,14 +161,18 @@ export default function PortfolioPage() {
           </div>
 
           {/* PROJECT CARDS */}
-          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            aria-live="polite"
+            className="grid gap-7 md:grid-cols-2 lg:grid-cols-3"
+          >
             {filteredProjects.map((project) => (
-              <div
+              <article
                 key={project.number}
                 className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition duration-500 hover:-translate-y-2 hover:border-blue-500/40 hover:shadow-2xl hover:shadow-blue-900/20"
               >
                 {/* PREVIEW */}
                 <div
+                  aria-hidden="true"
                   className={`relative overflow-hidden bg-gradient-to-br ${project.color} p-5`}
                 >
                   <div className="rounded-xl border border-white/10 bg-[#081225] p-3 shadow-2xl transition duration-500 group-hover:scale-[1.03]">
@@ -166,18 +188,18 @@ export default function PortfolioPage() {
                         {project.label}
                       </p>
 
-                      <h3 className="mt-5 text-xl font-black">
+                      <p className="mt-5 text-xl font-black">
                         CREATE SOMETHING
                         <span className="block text-blue-400">
                           AMAZING.
                         </span>
-                      </h3>
+                      </p>
 
                       <div className="mx-auto mt-5 h-2 w-3/4 rounded-full bg-white/10" />
                       <div className="mx-auto mt-2 h-2 w-1/2 rounded-full bg-white/10" />
 
                       <div className="mx-auto mt-7 w-fit rounded-full bg-blue-600 px-5 py-2 text-[9px] font-bold">
-                        EXPLORE MORE →
+                        DESIGN CONCEPT
                       </div>
                     </div>
 
@@ -213,13 +235,13 @@ export default function PortfolioPage() {
                     ZENORA DIGITAL SOLUTIONS
                   </p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 
           {filteredProjects.length === 0 && (
             <p className="py-16 text-center text-gray-400">
-              No projects found.
+              No website concepts found in this category.
             </p>
           )}
         </div>
@@ -240,8 +262,9 @@ export default function PortfolioPage() {
           </h2>
 
           <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-gray-400">
-            Your project could be our next featured work.
-            Let's discuss your ideas and bring them to life.
+            Looking for a professional website for your business?
+            Tell ZENORA about your ideas and let's create a
+            digital experience that matches your goals.
           </p>
 
           <Link

@@ -6,7 +6,8 @@ const projects = [
     number: "01",
     title: "Business Websites",
     category: "BUSINESS SOLUTIONS",
-    description: "Professional websites for modern businesses.",
+    description:
+      "Professional and responsive business websites designed to build brand credibility and strengthen your online presence.",
     color: "from-blue-600/40 to-cyan-500/10",
     label: "BUSINESS",
   },
@@ -14,7 +15,8 @@ const projects = [
     number: "02",
     title: "Education Platforms",
     category: "EDUCATION",
-    description: "Smart digital platforms for learning.",
+    description:
+      "Modern educational websites and digital learning platforms designed to make online learning more accessible.",
     color: "from-purple-600/40 to-blue-500/10",
     label: "EDUCATION",
   },
@@ -22,7 +24,8 @@ const projects = [
     number: "03",
     title: "E-Commerce Stores",
     category: "ONLINE COMMERCE",
-    description: "Modern online shopping experiences.",
+    description:
+      "Professional e-commerce websites that help businesses showcase products and create better online shopping experiences.",
     color: "from-cyan-600/40 to-blue-500/10",
     label: "SHOP ONLINE",
   },
@@ -30,22 +33,30 @@ const projects = [
 
 export default function PortfolioPreview() {
   return (
-    <section className="px-6 py-28">
+    <section
+      aria-labelledby="portfolio-heading"
+      className="px-6 py-28"
+    >
       <div className="mx-auto max-w-7xl">
 
+        {/* Section Heading */}
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="mb-4 text-xs font-bold tracking-[5px] text-blue-500">
               OUR WORK
             </p>
 
-            <h2 className="text-4xl font-black md:text-6xl">
+            <h2
+              id="portfolio-heading"
+              className="text-4xl font-black md:text-6xl"
+            >
               Featured <span className="text-blue-500">Projects.</span>
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-gray-400">
-              Explore the types of digital experiences we create
-              for modern businesses.
+              Explore the website design and development solutions
+              created by ZENORA, including business websites,
+              education platforms and modern e-commerce stores.
             </p>
           </div>
 
@@ -57,14 +68,18 @@ export default function PortfolioPreview() {
           </Link>
         </div>
 
+        {/* Project Cards */}
         <div className="grid gap-7 md:grid-cols-3">
           {projects.map((project) => (
-            <div
+            <article
               key={project.number}
               className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition duration-500 hover:-translate-y-2 hover:border-blue-500/40"
             >
               {/* Website Preview */}
-              <div className={`relative overflow-hidden bg-gradient-to-br ${project.color} p-5`}>
+              <div
+                aria-hidden="true"
+                className={`relative overflow-hidden bg-gradient-to-br ${project.color} p-5`}
+              >
                 <div className="rounded-xl border border-white/10 bg-[#081225] p-3 shadow-2xl transition duration-500 group-hover:scale-[1.03]">
 
                   {/* Browser Header */}
@@ -82,10 +97,10 @@ export default function PortfolioPreview() {
                       {project.label}
                     </p>
 
-                    <h3 className="mt-4 text-xl font-black text-white">
+                    <p className="mt-4 text-xl font-black text-white">
                       CREATE SOMETHING
                       <span className="block text-blue-400">AMAZING.</span>
-                    </h3>
+                    </p>
 
                     <div className="mx-auto mt-5 h-2 w-3/4 rounded-full bg-white/10" />
                     <div className="mx-auto mt-2 h-2 w-1/2 rounded-full bg-white/10" />
@@ -127,7 +142,7 @@ export default function PortfolioPreview() {
                   ZENORA DIGITAL SOLUTIONS
                 </p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 

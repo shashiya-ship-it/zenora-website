@@ -3,8 +3,10 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[85vh] items-center overflow-hidden px-6 py-24">
-
+    <section
+      aria-labelledby="hero-heading"
+      className="relative flex min-h-[85vh] items-center overflow-hidden px-6 py-24"
+    >
       {/* Background Effects */}
       <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-600/20 blur-[130px]" />
       <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
@@ -18,17 +20,24 @@ export default function Hero() {
             WEB DESIGN & DEVELOPMENT
           </div>
 
-          <h1 className="text-5xl font-black leading-tight tracking-tight md:text-7xl">
-            YOUR VISION.
+          <h1
+            id="hero-heading"
+            className="text-5xl font-black leading-tight tracking-tight md:text-7xl"
+          >
+            WEB DESIGN
             <span className="mt-2 block text-blue-500">
-              OUR CREATION.
+              & DEVELOPMENT
+            </span>
+            <span className="mt-4 block text-3xl font-bold text-white md:text-4xl">
+              YOUR VISION. OUR CREATION.
             </span>
           </h1>
 
           <p className="mt-8 max-w-xl text-base leading-8 text-gray-400 md:text-lg">
-            We build modern, professional and responsive websites
-            that help businesses establish their digital presence
-            and grow with confidence.
+            ZENORA creates modern, professional and responsive websites
+            for businesses in Sri Lanka. From business websites and
+            e-commerce stores to custom web solutions, we help your
+            business build a strong online presence and grow with confidence.
           </p>
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -53,7 +62,10 @@ export default function Hero() {
         </div>
 
         {/* Right Visual */}
-        <div className="relative flex min-h-[350px] items-center justify-center md:min-h-[480px]">
+        <div
+          aria-hidden="true"
+          className="relative flex min-h-[350px] items-center justify-center md:min-h-[480px]"
+        >
           <div className="absolute h-72 w-72 rounded-full border border-blue-500/20 md:h-96 md:w-96" />
 
           <div className="absolute h-60 w-60 rounded-full border border-blue-400/10 md:h-80 md:w-80" />

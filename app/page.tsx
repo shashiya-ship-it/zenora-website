@@ -11,11 +11,34 @@ import PortfolioPreview from "@/components/home/PortfolioPreview";
 import ContactCTA from "@/components/home/ContactCTA";
 
 export const metadata: Metadata = {
-  title: "Web Design & Development Sri Lanka",
+  title: "Web Design Sri Lanka | Professional Website Development - ZENORA",
+
   description:
-    "ZENORA creates modern, responsive and professional websites for businesses in Sri Lanka. Explore web design, e-commerce and custom web development services.",
+    "Looking for a professional web developer in Sri Lanka? ZENORA creates modern business websites, e-commerce stores and custom web solutions to grow your business online.",
+
+  keywords: [
+    "Web Design Sri Lanka",
+    "Website Development Sri Lanka",
+    "Web Developer Sri Lanka",
+    "Professional Website Design",
+    "Business Website Development",
+    "E-Commerce Website Sri Lanka",
+    "Custom Web Development",
+    "ZENORA",
+  ],
+
   alternates: {
     canonical: "/",
+  },
+
+  openGraph: {
+    title: "ZENORA | Professional Web Design & Development Sri Lanka",
+    description:
+      "Build your online presence with ZENORA. Modern websites, e-commerce solutions and custom web development for businesses in Sri Lanka.",
+    url: "https://zenora-website-one.vercel.app/",
+    siteName: "ZENORA",
+    type: "website",
+    locale: "en_US",
   },
 };
 

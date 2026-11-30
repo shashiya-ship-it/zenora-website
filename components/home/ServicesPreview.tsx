@@ -7,7 +7,7 @@ const services = [
     icon: "⌘",
     title: "Website Development",
     description:
-      "Modern, responsive and professional websites designed to grow your business.",
+      "Professional, mobile-friendly and responsive business websites designed to build your online presence and help your business grow in Sri Lanka.",
     tags: ["Responsive", "Modern UI"],
   },
   {
@@ -15,7 +15,7 @@ const services = [
     icon: "🛒",
     title: "E-Commerce Solutions",
     description:
-      "Powerful online stores that make selling products easier and smarter.",
+      "Custom e-commerce website development to help businesses showcase products, manage online stores and reach more customers.",
     tags: ["Online Stores", "Secure"],
   },
   {
@@ -23,7 +23,7 @@ const services = [
     icon: "✦",
     title: "UI / UX Design",
     description:
-      "Beautiful and user-friendly interfaces that create better digital experiences.",
+      "Modern user interface and user experience design focused on creating attractive, accessible and easy-to-use digital experiences.",
     tags: ["Creative", "User Friendly"],
   },
   {
@@ -31,18 +31,20 @@ const services = [
     icon: "⚙",
     title: "Custom Web Solutions",
     description:
-      "Tailored web solutions built around your business needs and ideas.",
+      "Tailor-made web development solutions built around your business requirements, ideas and unique digital goals.",
     tags: ["Custom Built", "Flexible"],
   },
 ];
 
 export default function ServicesPreview() {
   return (
-    <section className="relative overflow-hidden px-6 py-28">
+    <section
+      aria-labelledby="services-heading"
+      className="relative overflow-hidden px-6 py-28"
+    >
       <div className="absolute left-0 top-1/3 h-72 w-72 rounded-full bg-blue-600/10 blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl">
-
         {/* Section Heading */}
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -50,13 +52,17 @@ export default function ServicesPreview() {
               WHAT WE DO
             </p>
 
-            <h2 className="text-4xl font-black md:text-6xl">
+            <h2
+              id="services-heading"
+              className="text-4xl font-black md:text-6xl"
+            >
               Our <span className="text-blue-500">Services.</span>
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-gray-400 md:text-base">
-              Creative digital solutions designed to help your
-              business build a powerful online presence.
+              ZENORA offers professional website development, e-commerce
+              solutions, UI/UX design and custom web development services
+              to help businesses in Sri Lanka build a strong digital presence.
             </p>
           </div>
 
@@ -71,7 +77,7 @@ export default function ServicesPreview() {
         {/* Service Cards */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => (
-            <div
+            <article
               key={service.number}
               className="group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 transition duration-500 hover:-translate-y-3 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-900/20"
             >
@@ -79,7 +85,10 @@ export default function ServicesPreview() {
 
               <div className="relative">
                 <div className="flex items-center justify-between">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10 text-3xl text-blue-400 transition duration-500 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white">
+                  <div
+                    aria-hidden="true"
+                    className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10 text-3xl text-blue-400 transition duration-500 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white"
+                  >
                     {service.icon}
                   </div>
 
@@ -114,14 +123,14 @@ export default function ServicesPreview() {
                 <Link
                   href="/services"
                   className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue-400 transition group-hover:gap-4"
+                  aria-label={`Learn more about ${service.title}`}
                 >
                   Learn More <span>→</span>
                 </Link>
               </div>
-            </div>
+            </article>
           ))}
         </div>
-
       </div>
     </section>
   );

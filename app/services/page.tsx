@@ -5,11 +5,28 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Web Design & Development Services in Sri Lanka",
+  title: "Web Design & Development Services in Sri Lanka | ZENORA",
   description:
-    "Explore ZENORA services including professional website development, e-commerce solutions, UI/UX design and custom web applications for businesses in Sri Lanka.",
+    "Explore ZENORA's website development, e-commerce solutions, UI/UX design and custom web development services for businesses in Sri Lanka.",
+  keywords: [
+    "Web Design Services Sri Lanka",
+    "Website Development Services",
+    "E-Commerce Website Development",
+    "UI UX Design Sri Lanka",
+    "Custom Web Development",
+    "Business Website Design",
+    "ZENORA Services",
+  ],
   alternates: {
     canonical: "/services",
+  },
+  openGraph: {
+    title: "Web Design & Development Services | ZENORA",
+    description:
+      "Professional website development, e-commerce solutions, UI/UX design and custom web solutions for businesses in Sri Lanka.",
+    url: "https://zenora-website-one.vercel.app/services",
+    siteName: "ZENORA",
+    type: "website",
   },
 };
 
@@ -19,7 +36,7 @@ const services = [
     icon: "⌘",
     title: "Website Development",
     description:
-      "Professional, modern and responsive websites designed to establish your business online and create a strong first impression.",
+      "Professional website design and development for businesses that want to establish a strong online presence. We create modern, responsive and user-friendly websites that help visitors understand your brand and services.",
     features: [
       "Business Websites",
       "Landing Pages",
@@ -34,7 +51,7 @@ const services = [
     icon: "🛒",
     title: "E-Commerce Solutions",
     description:
-      "Powerful online stores designed to showcase your products and create a smooth shopping experience for your customers.",
+      "E-commerce website solutions designed to showcase products and provide customers with a convenient online shopping experience. Build an online store that supports your business goals.",
     features: [
       "Online Store Design",
       "Product Catalogues",
@@ -49,7 +66,7 @@ const services = [
     icon: "✦",
     title: "UI / UX Design",
     description:
-      "Clean, attractive and user-friendly interfaces that make your website easier to navigate and enjoyable to use.",
+      "Clean, attractive and user-friendly website interfaces designed to make navigation simple and improve the overall experience for your website visitors.",
     features: [
       "Website UI Design",
       "User Experience",
@@ -64,7 +81,7 @@ const services = [
     icon: "⚙",
     title: "Custom Web Solutions",
     description:
-      "Tailored digital solutions created around your unique business requirements, ideas and goals.",
+      "Custom web development solutions built around your specific ideas and business requirements, from interactive website features to tailored web applications.",
     features: [
       "Custom Web Applications",
       "Business Tools",
@@ -73,6 +90,33 @@ const services = [
       "Scalable Solutions",
     ],
     color: "from-indigo-600/30 to-blue-500/10",
+  },
+];
+
+const processSteps = [
+  {
+    number: "01",
+    title: "Discover",
+    description:
+      "We understand your ideas, business goals and project requirements before planning the solution.",
+  },
+  {
+    number: "02",
+    title: "Design",
+    description:
+      "We plan the website structure and create a modern visual experience suited to your project.",
+  },
+  {
+    number: "03",
+    title: "Develop",
+    description:
+      "We develop your website with a focus on responsive layouts, functionality and quality.",
+  },
+  {
+    number: "04",
+    title: "Deliver",
+    description:
+      "We test the website and prepare it for launch so visitors can access it across different devices.",
   },
 ];
 
@@ -96,8 +140,10 @@ export default function ServicesPage() {
           </h1>
 
           <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-gray-400 md:text-lg">
-            From professional websites to custom digital solutions,
-            we help turn your ideas into powerful online experiences.
+            ZENORA provides website design and development services
+            in Sri Lanka, including business websites, e-commerce
+            solutions, UI/UX design and custom web development.
+            We help turn your ideas into modern online experiences.
           </p>
 
           <p className="mt-10 text-xs font-bold tracking-[4px] text-gray-600">
@@ -107,36 +153,47 @@ export default function ServicesPage() {
       </section>
 
       {/* SERVICES */}
-      <section className="px-6 pb-28">
+      <section
+        aria-labelledby="services-heading"
+        className="px-6 pb-28"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-14">
             <p className="mb-4 text-xs font-bold tracking-[5px] text-blue-500">
               OUR EXPERTISE
             </p>
 
-            <h2 className="text-4xl font-black md:text-5xl">
-              Solutions For <span className="text-blue-500">Your Business.</span>
+            <h2
+              id="services-heading"
+              className="text-4xl font-black md:text-5xl"
+            >
+              Solutions For{" "}
+              <span className="text-blue-500">Your Business.</span>
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-gray-400">
-              Explore our digital services and discover how we
-              can help bring your next project to life.
+              Discover our website development and digital design
+              services and find the right solution for your next project.
             </p>
           </div>
 
           <div className="grid gap-7 md:grid-cols-2">
             {services.map((service) => (
-              <div
+              <article
                 key={service.number}
                 className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition duration-500 hover:-translate-y-2 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-900/20 md:p-10"
               >
                 <div
+                  aria-hidden="true"
                   className={`absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br ${service.color} blur-[80px] transition duration-500 group-hover:scale-150`}
                 />
 
                 <div className="relative">
                   <div className="flex items-center justify-between">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10 text-3xl text-blue-400 transition duration-500 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10 text-3xl text-blue-400 transition duration-500 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white"
+                    >
                       {service.icon}
                     </div>
 
@@ -153,19 +210,22 @@ export default function ServicesPage() {
                     {service.description}
                   </p>
 
-                  <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                  <ul className="mt-8 grid gap-4 sm:grid-cols-2">
                     {service.features.map((feature) => (
-                      <div
+                      <li
                         key={feature}
                         className="flex items-center gap-3 text-sm text-gray-300"
                       >
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-xs text-blue-400">
+                        <span
+                          aria-hidden="true"
+                          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-xs text-blue-400"
+                        >
                           ✓
                         </span>
                         {feature}
-                      </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
                   <div className="mt-9 h-px bg-white/10">
                     <div className="h-px w-0 bg-blue-500 transition-all duration-500 group-hover:w-full" />
@@ -173,54 +233,45 @@ export default function ServicesPage() {
 
                   <Link
                     href="/contact"
+                    aria-label={`Discuss your ${service.title} project with ZENORA`}
                     className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-blue-400 transition-all group-hover:gap-4"
                   >
                     Discuss Your Project →
                   </Link>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* PROCESS */}
-      <section className="border-y border-white/10 bg-white/[0.02] px-6 py-28">
+      <section
+        aria-labelledby="process-heading"
+        className="border-y border-white/10 bg-white/[0.02] px-6 py-28"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-16 text-center">
             <p className="mb-5 text-xs font-bold tracking-[5px] text-blue-500">
               HOW WE WORK
             </p>
 
-            <h2 className="text-4xl font-black md:text-6xl">
+            <h2
+              id="process-heading"
+              className="text-4xl font-black md:text-6xl"
+            >
               Our Working <span className="text-blue-500">Process.</span>
             </h2>
+
+            <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-gray-400">
+              A clear process helps us understand your requirements
+              and turn your website idea into a finished project.
+            </p>
           </div>
 
           <div className="grid gap-8 md:grid-cols-4">
-            {[
-              {
-                number: "01",
-                title: "Discover",
-                description: "We understand your ideas, goals and project requirements.",
-              },
-              {
-                number: "02",
-                title: "Design",
-                description: "We plan the layout and create a modern visual experience.",
-              },
-              {
-                number: "03",
-                title: "Develop",
-                description: "We build your website with attention to quality and details.",
-              },
-              {
-                number: "04",
-                title: "Deliver",
-                description: "We test and prepare your website for launch.",
-              },
-            ].map((step) => (
-              <div
+            {processSteps.map((step) => (
+              <article
                 key={step.number}
                 className="rounded-2xl border border-white/10 bg-[#0B1730]/70 p-7 transition duration-300 hover:-translate-y-2 hover:border-blue-500/40"
               >
@@ -235,23 +286,32 @@ export default function ServicesPage() {
                 <p className="mt-4 text-sm leading-7 text-gray-400">
                   {step.description}
                 </p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="px-6 py-28">
+      <section
+        aria-labelledby="services-cta-heading"
+        className="px-6 py-28"
+      >
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[35px] border border-blue-500/30 bg-gradient-to-br from-blue-700/30 to-[#0B1730] px-7 py-20 text-center md:px-16">
-          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-blue-500/20 blur-[100px]" />
+          <div
+            aria-hidden="true"
+            className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-blue-500/20 blur-[100px]"
+          />
 
           <div className="relative">
             <p className="mb-5 text-xs font-bold tracking-[5px] text-blue-400">
               START SOMETHING GREAT
             </p>
 
-            <h2 className="text-4xl font-black md:text-6xl">
+            <h2
+              id="services-cta-heading"
+              className="text-4xl font-black md:text-6xl"
+            >
               Ready To Build?
               <span className="block text-blue-400">
                 Let's Talk.
@@ -259,8 +319,9 @@ export default function ServicesPage() {
             </h2>
 
             <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-gray-300">
-              Tell us about your project and let's create
-              something amazing together.
+              Looking for website design or development services
+              in Sri Lanka? Tell ZENORA about your project and
+              let's create something great together.
             </p>
 
             <Link

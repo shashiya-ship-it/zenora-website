@@ -11,8 +11,14 @@ export default function ContactPage() {
 
       {/* HERO */}
       <section className="relative overflow-hidden px-6 py-28 md:py-36">
-        <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-600/20 blur-[130px]" />
-        <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
+        <div
+          aria-hidden="true"
+          className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-600/20 blur-[130px]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]"
+        />
 
         <div className="relative mx-auto max-w-5xl text-center">
           <p className="mb-6 text-xs font-bold tracking-[5px] text-blue-500">
@@ -20,11 +26,12 @@ export default function ContactPage() {
           </p>
 
           <h1 className="text-5xl font-black leading-tight md:text-7xl">
-            Contact <span className="text-blue-500">Us.</span>
+            Contact <span className="text-blue-500">ZENORA.</span>
           </h1>
 
           <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-gray-400 md:text-lg">
-            Have a project in mind? Tell us about your ideas
+            Looking for professional website design or web
+            development in Sri Lanka? Tell us about your project
             and let's create something amazing together.
           </p>
 
@@ -35,7 +42,10 @@ export default function ContactPage() {
       </section>
 
       {/* CONTACT CONTENT */}
-      <section className="px-6 pb-28">
+      <section
+        aria-labelledby="contact-information-heading"
+        className="px-6 pb-28"
+      >
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
 
           {/* LEFT INFORMATION */}
@@ -44,7 +54,10 @@ export default function ContactPage() {
               GET IN TOUCH
             </p>
 
-            <h2 className="text-4xl font-black leading-tight md:text-5xl">
+            <h2
+              id="contact-information-heading"
+              className="text-4xl font-black leading-tight md:text-5xl"
+            >
               Let's Start
               <span className="block text-blue-500">
                 Your Project.
@@ -52,9 +65,10 @@ export default function ContactPage() {
             </h2>
 
             <p className="mt-7 text-sm leading-8 text-gray-400">
-              Whether you need a business website, an online
-              store or a custom web solution, we'd love to
-              hear about your project.
+              Whether you need a business website, an e-commerce
+              store, UI / UX design or a custom web solution,
+              ZENORA is ready to hear about your project.
+              Get in touch to discuss your ideas and requirements.
             </p>
 
             {/* CONTACT CARDS */}
@@ -62,9 +76,13 @@ export default function ContactPage() {
 
               <a
                 href="mailto:zenoratechnical@gmail.com"
+                aria-label="Email ZENORA at zenoratechnical@gmail.com"
                 className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-blue-500/40"
               >
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-500/10 text-2xl text-blue-400">
+                <div
+                  aria-hidden="true"
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-500/10 text-2xl text-blue-400"
+                >
                   ✉
                 </div>
 
@@ -79,7 +97,10 @@ export default function ContactPage() {
               </a>
 
               <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-500/10 text-2xl text-blue-400">
+                <div
+                  aria-hidden="true"
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-500/10 text-2xl text-blue-400"
+                >
                   ◷
                 </div>
 
@@ -94,7 +115,10 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-500/10 text-2xl text-blue-400">
+                <div
+                  aria-hidden="true"
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-500/10 text-2xl text-blue-400"
+                >
                   ◈
                 </div>
 
@@ -117,7 +141,7 @@ export default function ContactPage() {
 
               <p className="mt-3 text-sm leading-7 text-gray-400">
                 Let's turn your next big idea into a
-                professional digital experience.
+                professional digital experience with ZENORA.
               </p>
             </div>
           </div>
@@ -135,7 +159,8 @@ export default function ContactPage() {
               </h2>
 
               <p className="mt-4 text-sm leading-7 text-gray-400">
-                Fill in the details below to start a conversation.
+                Complete the contact form below to discuss
+                your website design or development requirements.
               </p>
             </div>
 
@@ -168,32 +193,43 @@ export default function ContactPage() {
                 className="hidden"
                 tabIndex={-1}
                 autoComplete="off"
+                aria-hidden="true"
               />
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
-                  <label className="mb-3 block text-xs font-bold text-gray-300">
+                  <label
+                    htmlFor="full-name"
+                    className="mb-3 block text-xs font-bold text-gray-300"
+                  >
                     Full Name *
                   </label>
 
                   <input
+                    id="full-name"
                     type="text"
                     name="Full Name"
                     required
+                    autoComplete="name"
                     placeholder="Your name"
                     className="w-full rounded-xl border border-white/10 bg-[#081225] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-3 block text-xs font-bold text-gray-300">
+                  <label
+                    htmlFor="email-address"
+                    className="mb-3 block text-xs font-bold text-gray-300"
+                  >
                     Email Address *
                   </label>
 
                   <input
+                    id="email-address"
                     type="email"
                     name="Email Address"
                     required
+                    autoComplete="email"
                     placeholder="your@email.com"
                     className="w-full rounded-xl border border-white/10 bg-[#081225] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500"
                   />
@@ -202,24 +238,33 @@ export default function ContactPage() {
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
-                  <label className="mb-3 block text-xs font-bold text-gray-300">
+                  <label
+                    htmlFor="phone-number"
+                    className="mb-3 block text-xs font-bold text-gray-300"
+                  >
                     Phone Number
                   </label>
 
                   <input
+                    id="phone-number"
                     type="tel"
                     name="Phone Number"
+                    autoComplete="tel"
                     placeholder="+94 XX XXX XXXX"
                     className="w-full rounded-xl border border-white/10 bg-[#081225] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-3 block text-xs font-bold text-gray-300">
+                  <label
+                    htmlFor="service-required"
+                    className="mb-3 block text-xs font-bold text-gray-300"
+                  >
                     Service Required *
                   </label>
 
                   <select
+                    id="service-required"
                     name="Service Required"
                     required
                     defaultValue=""
@@ -238,11 +283,15 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="mb-3 block text-xs font-bold text-gray-300">
+                <label
+                  htmlFor="estimated-budget"
+                  className="mb-3 block text-xs font-bold text-gray-300"
+                >
                   Estimated Budget
                 </label>
 
                 <select
+                  id="estimated-budget"
                   name="Estimated Budget"
                   defaultValue=""
                   className="w-full rounded-xl border border-white/10 bg-[#081225] px-5 py-4 text-sm text-gray-300 outline-none transition focus:border-blue-500"
@@ -260,11 +309,15 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="mb-3 block text-xs font-bold text-gray-300">
+                <label
+                  htmlFor="project-details"
+                  className="mb-3 block text-xs font-bold text-gray-300"
+                >
                   Project Details *
                 </label>
 
                 <textarea
+                  id="project-details"
                   name="Project Details"
                   required
                   rows={6}
@@ -304,8 +357,9 @@ export default function ContactPage() {
           </h2>
 
           <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-gray-400">
-            Every successful project starts with a conversation.
-            Let's make yours happen.
+            Every successful website project starts with a
+            conversation. Contact ZENORA and let's make
+            your idea happen.
           </p>
         </div>
       </section>

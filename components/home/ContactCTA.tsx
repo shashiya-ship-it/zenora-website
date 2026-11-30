@@ -3,12 +3,21 @@ import Link from "next/link";
 
 export default function ContactCTA() {
   return (
-    <section className="px-6 py-28">
+    <section
+      aria-labelledby="contact-cta-heading"
+      className="px-6 py-28"
+    >
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[35px] border border-blue-500/30 bg-gradient-to-br from-[#102B58] via-[#0B1730] to-[#050B18] px-7 py-20 text-center md:px-16 md:py-28">
 
         {/* Background Effects */}
-        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-blue-500/20 blur-[110px]" />
-        <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-cyan-500/10 blur-[110px]" />
+        <div
+          aria-hidden="true"
+          className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-blue-500/20 blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-cyan-500/10 blur-[110px]"
+        />
 
         <div className="relative mx-auto max-w-3xl">
 
@@ -17,17 +26,21 @@ export default function ContactCTA() {
             LET'S WORK TOGETHER
           </div>
 
-          <h2 className="text-4xl font-black leading-tight md:text-7xl">
-            Have an Idea?
+          <h2
+            id="contact-cta-heading"
+            className="text-4xl font-black leading-tight md:text-7xl"
+          >
+            Need a Website?
             <span className="mt-3 block text-blue-400">
               Let's Build It.
             </span>
           </h2>
 
           <p className="mx-auto mt-8 max-w-xl text-sm leading-8 text-gray-300 md:text-base">
-            Every great digital experience starts with an idea.
-            Tell us about your vision and let's turn it into
-            something extraordinary.
+            Ready to grow your business online? Contact ZENORA
+            for professional website design, e-commerce development
+            and custom web solutions in Sri Lanka. Share your ideas
+            with us and let's create something exceptional together.
           </p>
 
           <div className="mt-11 flex flex-col justify-center gap-4 sm:flex-row">
